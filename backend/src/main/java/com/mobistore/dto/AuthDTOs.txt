@@ -1,0 +1,42 @@
+package com.mobistore.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class LoginRequest {
+    private String username;
+    private String password;
+}
+
+// SignupRequest.java
+package com.mobistore.dto;
+import lombok.Data;
+import java.util.Set;
+
+@Data
+public class SignupRequest {
+    private String username;
+    private String email;
+    private String password;
+    private String role; // "admin" or "user"
+}
+
+// JwtResponse.java
+package com.mobistore.dto;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import java.util.List;
+
+@Data
+@AllArgsConstructor
+public class JwtResponse {
+    private String token;
+    private Long id;
+    private String username;
+    private String email;
+    private String role;
+}

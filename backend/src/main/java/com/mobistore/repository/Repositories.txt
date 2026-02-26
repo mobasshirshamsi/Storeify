@@ -1,0 +1,29 @@
+package com.mobistore.repository;
+
+import com.mobistore.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByUsername(String username);
+    Boolean existsByUsername(String username);
+    Boolean existsByEmail(String email);
+}
+
+// MobileRepository.java in the same package (splitting for Clarity but usually separate files)
+package com.mobistore.repository;
+import com.mobistore.entity.Mobile;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+public interface MobileRepository extends JpaRepository<Mobile, Long> {
+    @Query("SELECT m FROM Mobile m WHERE " +
+           "(:brand IS NULL OR m.brand = :brand) AND " +
+           "(:minPrice IS NULL OR m.price >= :minPrice) AND " +
+           "(:maxPrice IS NULL OR m.price <= :maxPrice) AND " +
+           "(:ram IS NULL OR m.ram = :ram) AND " +
+           "(:name IS NULL OR m.name LIKE %:name%)")
+    Page<Mobile> searchMobiles(String brand, Double minPrice, Double maxPrice, Integer ram, String name, Pageable pageable);
+}
